@@ -3,6 +3,17 @@
 ## PART C
 <strong>Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.</strong>
 
+On mainscreen.html:
+* Line 7: Removed redundant "<meta charset=utf-8>" tag
+* Line 13: Changed the <title> tag to "Time Flyer Watch Shop"
+* Lines 18-21: Changed the header to say "Time Flyer Watch Shop", added a custom image, and centered the image and header
+* Line 23: Changed te <h2> tag to "Watch Parts" for added clarification
+* Lines 32-33: Modified the button text to read "Add an in-house part" & "Add an outsourced part"
+* Lines 45-47: Changed the default text for the <td> elements to "Movement", "$35.00", & "20", respectively. Also concatenated a dollar sign in to the price value
+* Line 55: Changed the <h2> tag to say "Watches"
+* Line 69: Changed the button text to say "Add a watch"
+* Lines 81-83: Changed the default text for the <td> elements to "Automatic", "$59.99", & "10", respectively. Also concatenated a dollar sign in to the price value
+
 ## PART D
 <strong>Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.</strong>
 
