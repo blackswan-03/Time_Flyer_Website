@@ -17,6 +17,29 @@ On mainscreen.html:
 ## PART D
 <strong>Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.</strong>
 
+On mainscreen.html:
+* Lines 17-18: Removed a redundant div tag and simply modified the container div to align desired content in the center. Also changed the image link to refer to a local image file that has been added to the static resources directory
+* Line 20: Added the button link to refer the user to the new about.html file.
+
+On about.html (new file):
+* Lines 1-13: Added the standard head section for an HTML file in this project. Made sure to add the required meta tags, Bootstrap CSS, and title
+* Lines 14-24: Added the body section. Includes:
+  * A "container" class to align the content in the center (15)
+  * A h1 header (16)
+  * A "p" tag providing the text describing the company (17)
+  * A button link to take the user back to the main screen (18)
+  * Two break lines to space things out (19-20)
+  * A new image linked from the static resources folder (21). The image includes a description as well as a proper resizing to fit a maximized window screen.
+
+On AboutController.java (new file):
+* Lines 1-5: Standard package and import statements
+* Line 6: Controller annotation for Spring to identify the class as a bean
+* Lines 7-8: Class declaration
+* Line 9: GetMapping annotation so that the about.html file is properly linked to the URL in the browser
+* Lines 10-12: "about()" method to take the input from the browser URL and return the "about" template
+
+Note: Two image files (about_image.jpg & mainscreen_image.webp) were added to a new directory (resources/static/images) 
+
 ## PART E
 <strong>Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.</strong>
 

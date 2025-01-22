@@ -14,11 +14,10 @@
 </head>
 <body>
 
-<div class="container">
-    <div style="text-align: center">
-        <img src="https://www.thewatchblog.co.uk/wp-content/uploads/2016/01/51PlyFWN6mL.webp" alt="A silver-banded automatic diver watch"/>
+<div class="container" style="text-align: center">
+        <img src="../static/images/mainscreen_image.webp" th:src="@{/images/mainscreen_image.webp}" alt="A silver-banded automatic diver watch"/>
         <h1>Time Flyer Watch Shop</h1>
-    </div>
+        <a th:href="@{/about}" class="btn btn-primary">About Us</a>
     <hr>
     <h2>Watch Parts</h2>
     <form th:action="@{/mainscreen}">
