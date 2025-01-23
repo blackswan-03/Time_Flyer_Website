@@ -43,6 +43,28 @@ Note: Two image files (about_image.jpg & mainscreen_image.webp) were added to a 
 ## PART E
 <strong>Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.</strong>
 
+On BootStrapData.java:
+* Lines 3-12: Added additional necessary imports and removed unnecessary imports
+* Line 19: Added an InhousePartRepository object for in-house parts (imported on Line 6)
+* Lines 22-27: Added the inhousePartRepository object to the BootStrapData constructor
+* Lines 30-110: Implemented the code to add 5 parts and 5 watches on initial startup of the project:
+  * 33-77: The conditional "if" statement to prevent duplicate parts after the initial load
+    * 36-44: An outsourced "movement" part from Seiko
+    * 45-52: An inhouse "Watch Face" part
+    * 53-61: An outsourced "LCD Screen" part from Casio
+    * 62-69: An inhouse "Casing" part
+    * 70-76: An inhouse "Wrist Strap" part
+  * 80-102: The conditional "if" statement to prevent duplicate watches after the initial load
+    * 83-86: A "Manual" watch
+    * 87-90: An "Automatic" watch
+    * 91-94: A "quartz" watch
+    * 95-98: A "digital" watch
+    * 99-101: A "radio-controlled" watch
+  * 104-109: Code to print the complete list of parts and products to the console on startup
+
+On application.properties:
+* Line 6: Changed the "spring.datasource.url" property to "jdbc:h2:file:~/time-flyer-db-3374"
+
 ## PART F
 <strong>Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:
 1) The “Buy Now” button must be next to the buttons that update and delete products.
