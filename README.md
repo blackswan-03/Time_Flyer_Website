@@ -71,6 +71,43 @@ On application.properties:
 2) The button should decrement the inventory of that product by one. It should not affect the inventory of the associated parts.
 3) Display a message that indicates the success or failure of a purchase.</strong>
 
+On mainscreen.html:
+* Line 86: Added a "Buy Now" button to the Watch table's "Action" column to allow watches to be "purchased" by the user.
+
+On AddProductController.java:
+* Lines 39-175: Minor formatting changes that do not affect the functionality of the code
+* Lines 176-206: Added a "buyProduct()" method to add functionality to the "Buy Now" buttons on mainscreen.html
+  * 177: "GetMapping" annotation to link the button on the html to the method in the controller
+  * 178: Method declaration that takes a RequestParam annotated "id" int parameter and a Model parameter
+  * 181: Creates a "productService" bean in the Spring context
+  * 184: Creates a "product" object from the id value provided via the button from the html
+  * 187: Creates a variable to store the inventory value of the product object
+  * 190: Verifies if the inventory value is zero - if it is:
+    * 192: Returns a new "Failure.html" file to notify the user that the purchase failed
+  * 193: If not:
+    * 195: Decrements the inventory value by 1
+    * 198: Assigns the new value of the product inventory to the product
+    * 201: Saves the product object with the new inventory value
+    * 204: Returns a new "Success.html" file to notify the user that the purchase was successful
+
+On Failure.html (new file):
+* Lines 1-14: Added the standard head tag information, including the meta tags, title, and bootstrap CSS
+* Lines 15-23: Added the body tag information, which includes:
+  * 16: A container div tag to center the content
+  * 17: A h1 header tag for the title
+  * 18: A h2 sub-header tag for additional information
+  * 19: A button to return the user to the mainscreen page
+  * 20: A br break line to space thing out
+  * 21: A new image for decorative purposes
+
+On Success.html (new file):
+* Almost completely identical to Failure.html, except for:
+  * A new title (Line 13)
+  * A new h1 header title (Line 17)
+  * A new h2 sub-header title (Line 18)
+
+Note: A new "success_failure_image.webp" image file was added to resources/static/images
+
 ## PART G
 <strong>Modify the parts to track maximum and minimum inventory by doing the following:
 1) Add additional fields to the part entity for maximum and minimum inventory.
