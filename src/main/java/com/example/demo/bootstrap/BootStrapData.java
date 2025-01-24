@@ -37,42 +37,50 @@ public class BootStrapData implements CommandLineRunner {
             OutsourcedPart movement = new OutsourcedPart();
             movement.setCompanyName("Seiko");
             movement.setName("Movement");
-            movement.setInv(5);
+            movement.setInv(15);
+            movement.setMinInv(10);
+            movement.setMaxInv(100);
             movement.setPrice(40.0);
-            movement.setId(100L);
             outsourcedPartRepository.save(movement);
 
             // face
             InhousePart face = new InhousePart();
             face.setName("Watch Face");
-            face.setInv(10);
+            face.setInv(50);
+            face.setMinInv(20);
+            face.setMaxInv(150);
             face.setPrice(20.00);
-            face.setId(615L);
+            face.setPartId(615);
             inhousePartRepository.save(face);
 
             // screen
             OutsourcedPart screen = new OutsourcedPart();
             screen.setCompanyName("Casio");
             screen.setName("LCD Screen");
-            screen.setInv(8);
+            screen.setInv(38);
+            screen.setMinInv(5);
+            screen.setMaxInv(75);
             screen.setPrice(17.50);
-            screen.setId(207L);
             outsourcedPartRepository.save(screen);
 
             // casing
             InhousePart casing = new InhousePart();
             casing.setName("Casing");
-            casing.setInv(15);
+            casing.setInv(150);
+            casing.setMinInv(25);
+            casing.setMaxInv(200);
             casing.setPrice(15.00);
-            casing.setId(352L);
+            casing.setPartId(352);
             inhousePartRepository.save(casing);
 
             // strap
             InhousePart strap = new InhousePart();
             strap.setName("Wrist Strap");
-            strap.setInv(20);
+            strap.setInv(180);
+            strap.setMinInv(30);
+            strap.setMaxInv(300);
             strap.setPrice(10.00);
-            strap.setId(467L);
+            strap.setPartId(467);
             inhousePartRepository.save(strap);
         }
 

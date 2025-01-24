@@ -116,6 +116,72 @@ Note: A new "success_failure_image.webp" image file was added to resources/stati
 4) Rename the file the persistent storage is saved to.
 5) Modify the code to enforce that the inventory is between or at the minimum and maximum value.</strong>
 
+On Part.java:
+* Line 4: Imported the new "ValidInventory" annotation
+* Line 23: Added the new "ValidInventory" annotation to the "Part" class
+* Lines 33-36: Added the "minInv" and "maxInv" fields with a "@Min" value constraint to ensure that they are positive numbers
+* Line 98-111: Added standard getter and setter methods for the "minInv" and "maxInv" fields
+
+On mainscreen.html:
+* Lines 39-40: Added the "Min Inventory" and "Max Inventory" table headers to the parts table
+* Lines 49-50: Added the "Min Inventory" and "Max Inventory" table bodies to the parts table
+
+On BootStrapData.java
+* Lines 37-85: Set the "Inv", "minInv", and "maxInv" properties for:
+  * movement (40-42)
+  * face (49-51)
+  * screen (60-62)
+  * casing (69-71)
+  * strap (79-81)
+* Lines 37-85: Changed "setId" to "setPartId" on InhouseParts and removed "setId" on OutSourcedParts:
+  * movement (43)
+  * face (53)
+  * screen (63)
+  * casing (73)
+  * strap (83)
+
+On application.properties:
+* Line 6: Changed the "spring.datasource.url" property to "jdbc:h2:file:~/time-flyer-db-3374v1.7"
+
+On InhousePartForm:
+* Line 2: Removed a redundant html tag
+* Line 7: Changed the title to "Part Form (In-House)"
+* Lines 9-13: Added the Bootstrap CSS
+* Line 16: Added the centering "container" div class
+* Line 17: Changed the h1 header to "Part Details (In-House)"
+* Line 18: Removed an unnecessary "}" character
+* Line 25: Removed the unnecessary "path="price"" attribute
+* Line 28: Removed the unnecessary "path="inv"" attribute
+* Lines 31-36: Added the input text boxes for the minInv and maxInv values
+* Lines 39-47: Added a div class to display any errors in an unordered list below the text boxes (also removed an unnecessary "p" tag)
+* Line 48: Changed the "Link to Main Screen" link to a button with the label "Back to Home"
+
+On OutsourcedPartForm.html
+* Almost completely identical to InhousePartForm.html, except for:
+  * A new title (Line 7)
+  * A new h1 header title (Line 17)
+  * An appropriate modification of the form tag (Line 18)
+  * Replacing "partId" with "companyName" on the final text box
+
+On InventoryValidator.java (new file):
+* Lines 1-13: package and imports
+* Line 14: Class declaration implementing the ConstraintValidator interface of type <ValidInventory, Part>
+* Lines 17-34: boolean "isValid()" method to ensure inventory value is between the min and max values. Takes "Part" and "constraintValidatorContext" parameters
+  * 21-26: If the inventory is too large:
+    * Display appropriate error message (23)
+    * return false (24)
+  * 26-30: If the inventory is too small:
+    * Display appropriate error message (28)
+    * return false (29)
+  * If the inventory is valid, return true (33)
+
+On ValidInventory.java (new file):
+* Lines 1-15: package and imports
+* Lines 16-18: @Constraint, @Target, and @Retention annotations to properly initialize this annotation
+* Line 19: Annotation declaration
+* Line 20: Default error message whenever something is wrong with the inventory
+* Lines 21-22: Default arrays to hold "groups()" and "payload()" data
+
 ## PART H
 <strong>Add validation for between or at the maximum and minimum fields. The validation must include the following:
 1) Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
