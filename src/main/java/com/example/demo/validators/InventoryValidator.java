@@ -20,12 +20,12 @@ public class InventoryValidator implements ConstraintValidator<ValidInventory, P
         // if the part inventory is greater than the max...
         if (part.getInv() > part.getMaxInv()) {
             // ...display an appropriate error message and return false
-            constraintValidatorContext.buildConstraintViolationWithTemplate("Error: Inventory value is too large").addConstraintViolation();
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Inventory value is too large").addConstraintViolation();
             return false;
         // else if the part inventory is less than the min...
         } else if (part.getInv() < part.getMinInv()) {
             // ...display an appropriate error message and return false
-            constraintValidatorContext.buildConstraintViolationWithTemplate("Error: Inventory value is too small").addConstraintViolation();
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Inventory value is too small").addConstraintViolation();
             return false;
         }
 

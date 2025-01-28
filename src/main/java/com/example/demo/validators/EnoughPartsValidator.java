@@ -16,29 +16,27 @@ import javax.validation.ConstraintValidatorContext;
  *
  *
  */
-public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, Product> {
+public class EnoughPartsValidator implements ConstraintValidator<ValidEnoughParts, Product> {
+
     @Autowired
     private ApplicationContext context;
     public static  ApplicationContext myContext;
     @Override
-    public void initialize(ValidEnufParts constraintAnnotation) {
+    public void initialize(ValidEnoughParts constraintAnnotation) {
         ConstraintValidator.super.initialize(constraintAnnotation);
     }
 
     @Override
     public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if(context==null) return true;
-        if(context!=null)myContext=context;
+        if (context == null) return true;
+        myContext = context;
         ProductService repo = myContext.getBean(ProductServiceImpl.class);
         if (product.getId() != 0) {
             Product myProduct = repo.findById((int) product.getId());
             for (Part p : myProduct.getParts()) {
-                if (p.getInv()<(product.getInv()-myProduct.getInv()))return false;
+                if (p.getInv() - (product.getInv() - myProduct.getInv()) < p.getMinInv()) return false;
             }
-            return true;
         }
-        else{
-                return true;
-            }
+        return true;
     }
 }

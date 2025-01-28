@@ -1,4 +1,4 @@
-# JAVA FRAMEWORKS PROJECT - ANDREW BROWN
+# D287: JAVA FRAMEWORKS PROJECT - ANDREW BROWN
 
 ## PART C
 <strong>Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.</strong>
@@ -187,6 +187,78 @@ On ValidInventory.java (new file):
 1) Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
 2) Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
 3) Display error messages when adding and updating parts if the inventory is greater than the maximum.</strong>
+
+Note: Steps 1 and 3 were already completed via Step G's creation of InventoryValidator.java & ValidInventory.java.
+
+On productForm.html:
+* Line 2: Removed redundant html tag
+* Lines 4-5: Spaced out the head's meta tags and marked them with a comment
+* Lines 8-12: Added in the Bootstrap CSS used in the other HTML files
+* Line 13: Changed the title to "Watch Form" and removed the commented-out meta tag
+* Line 16: Added the container div class to center the HTML elements
+* Line 17: Changed the h1 header to "Watch Details"
+* Line 18: Removed the unnecessary "}" character at the end of the form tag as well as the comment below the tag
+* Line 27-31: Removed the unnecessary "p" tag
+* Line 32: Added a "Back to Home" button below the "Submit" button to replace the "footer" element
+* Line 35: Added a br tag to space things out between the buttons and tables
+* Lines 44-45: Added "Min" and "Max" th elements to the "Available Parts" table
+* Lines 54-55: Added "minInv" and "maxInv" td elements to the "Available Parts" table
+* Lines 68-69: Added "Min" and "Max" th elements to the "Associated Parts" table
+* Lines 78-79: Added "minInv" and "maxInv" td elements to the "Associated Parts" table
+* Line 85: Removed the "footer" element and replaced it with a closing tag for the "container" div class
+
+On saveproductscreen.html:
+* Lines 4-5: Spaced out the head's meta tags and marked them with a comment
+* Lines 7-11: Added the standard meta tag and Bootstrap CSS used in the other HTML files
+* Line 13: Changed the title to "Watch Save Error"
+* Lines 16-23: Modified the body element to include the following:
+  * The "container" div class for centering the elements (16)
+  * A h1 header reading "ERROR" (17)
+  * A h2 sub-header reading "You must save your watch before you can add any parts" (18)
+  * A button element to redirect the user back to the mainscreen (19)
+  * Two br tags to space things out (20-21)
+  * A new image (error_image.jpg) for decorative purposes (22)
+  * A closing tag for the "container" div class (23)
+
+On negativeerror.html:
+* Almost completely identical to saveproductscreen.html, except for:
+  * The title changed to "Negative Error" (Line 13)
+  * The h2 sub-header changed to "You cannot delete a part currently being used to make a watch" (Line 18)
+
+On Failure.html (renamed to failure.html):
+* Line 21: Added a br tag to space things out
+* Line 22: Modified the img tag to accommodate a new "failure_image.jpg" file replacing the old "success_failure_image.webp" file
+
+On Success.html (renamed to success.html):
+* Line 21: Added a br tag to space things out
+* Line 22: Modified the img tag to accommodate a new "success_image.webp" file replacing the old "success_failure_image.webp" file
+
+On AddProductController.java:
+* Lines 195-207: Modified the code to accommodate the file name change of "failure.html" (195) and "success.html" (207)
+
+On InventoryValidator.java:
+* Line 23: Changed the error message to read "Inventory value is too large"
+* Line 28: Changed the error message to read "Inventory value is too small"
+
+On ValidEnufParts.java (renamed to ValidEnoughParts.java):
+* Line 16: Changed the constraint to accommodate the renaming of the "EnoughPartsValidator.java" file (also removed unnecessary "{}")
+* Line 17: Removed unnecessary "{}"
+* Line 19: Changed the name of the annotation to accommodate the renaming of the "ValidEnoughParts.java" file
+* Line 20: Changed the error message to read "There are not enough associated parts in the inventory to make this many watches"
+* Line 22: Removed an unnecessary blank line
+
+On EnufPartsValidator.java (renamed to EnoughPartsValidator.java):
+* Lines 19-20: Changed the class declaration to accommodate the renaming of the "ValidEnoughParts.java" file and added a new blank line
+* Line 25: Changed the "initialize" method declaration to accommodate the renaming of the "ValidEnoughParts.java" file
+* Line 32: Removed a redundant, always true "if" statement
+* Line 37: Rewrote the "if" statement condition logic to analyze if updating a product lowers a part inventory below its minimum limit and return false if it does
+* Line 38: Removed a redundant "return true" statement
+* Line 40: Removed a redundant "else" statement
+
+On Product.java:
+* Lines 3-21: Changed the import statement (3) and annotation (21) to accommodate the renaming of the "ValidEnoughParts.java" file
+
+Note: Three new image files (error_image.jpg, failure_image.jpg, and success_image.webp) replace the "success_failure_image.webp" file in resources/static/images
 
 ## PART I
 <strong>Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.</strong>

@@ -189,10 +189,10 @@ public class AddProductController {
         // create a variable to store the inventory value
         int inventory = product.getInv();
 
-        // verify that inventory is zero and return a new Failure.html page if true and a new Success.html page if false
+        // verify that inventory is zero and return a new failure.html page if true and a new success.html page if false
         if (inventory == 0) {
-            // return the Failure.html page
-            return "Failure";
+            // return the failure.html page
+            return "failure";
         } else {
             // decrement the inventory by 1
             inventory--;
@@ -203,8 +203,8 @@ public class AddProductController {
             // save the product object with the new inventory value
             productService.save(product);
 
-            // return the Success.html page
-            return "Success";
+            // return the success.html page
+            return "success";
         }
     }
 }
