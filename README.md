@@ -283,3 +283,5 @@ On PartTest.java:
 
 ## PART J
 <strong>Remove the class files for any unused validators in order to clean your code.</strong>
+
+Removed DeletePartValidator.java
