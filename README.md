@@ -263,5 +263,23 @@ Note: Three new image files (error_image.jpg, failure_image.jpg, and success_ima
 ## PART I
 <strong>Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.</strong>
 
+On PartTest.java:
+* Lines 159-168: Added a new "TestMinInv()" test for the "minInv" value in the "Part" object. This test includes:
+  * The JUnit "@Test" annotation (160)
+  * The standard test method declaration (161)
+  * The declaration of a local "min" int value assigned the value of 5 (162)
+  * Calling the "setMinInv()" method with "min" as the parameter on the "partIn" Part object declared at the beginning of the test class (163)
+  * Calling the "assertEquals()" method to ensure that the "min" value is equal to the value returned by partIn's "getMinInv()" method (164)
+  * Calling the "setMinInv()" method with "min" as the parameter on the "partOut" Part object declared at the beginning of the test class (165)
+  * Calling the "assertEquals()" method to ensure that the "min" value is equal to the value returned by partOut's "getMinInv()" method (166)
+* Lines 169-176: Added a new "TestMaxInv()" test for the "maxInv" value in the "Part" object. This test includes:
+  * The JUnit "@Test" annotation (169)
+  * The standard test method declaration (170)
+  * The declaration of a local "max" int value assigned the value of 500 (171)
+  * Calling the "setMaxInv()" method with "max" as the parameter on the "partIn" Part object declared at the beginning of the test class (172)
+  * Calling the "assertEquals()" method to ensure that the "max" value is equal to the value returned by partIn's "getMaxInv()" method (173)
+  * Calling the "setMaxInv()" method with "max" as the parameter on the "partOut" Part object declared at the beginning of the test class (174)
+  * Calling the "assertEquals()" method to ensure that the "max" value is equal to the value returned by partOut's "getMaxInv()" method (175)
+
 ## PART J
 <strong>Remove the class files for any unused validators in order to clean your code.</strong>
