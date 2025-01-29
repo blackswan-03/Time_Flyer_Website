@@ -40,7 +40,7 @@ public class BootStrapData implements CommandLineRunner {
             movement.setInv(15);
             movement.setMinInv(10);
             movement.setMaxInv(100);
-            movement.setPrice(40.0);
+            movement.setPrice(35.0);
             outsourcedPartRepository.save(movement);
 
             // face
@@ -49,7 +49,7 @@ public class BootStrapData implements CommandLineRunner {
             face.setInv(50);
             face.setMinInv(20);
             face.setMaxInv(150);
-            face.setPrice(20.00);
+            face.setPrice(15.00);
             face.setPartId(615);
             inhousePartRepository.save(face);
 
@@ -60,7 +60,7 @@ public class BootStrapData implements CommandLineRunner {
             screen.setInv(38);
             screen.setMinInv(5);
             screen.setMaxInv(75);
-            screen.setPrice(17.50);
+            screen.setPrice(40.00);
             outsourcedPartRepository.save(screen);
 
             // casing
@@ -69,7 +69,7 @@ public class BootStrapData implements CommandLineRunner {
             casing.setInv(150);
             casing.setMinInv(25);
             casing.setMaxInv(200);
-            casing.setPrice(15.00);
+            casing.setPrice(10.00);
             casing.setPartId(352);
             inhousePartRepository.save(casing);
 
@@ -79,7 +79,7 @@ public class BootStrapData implements CommandLineRunner {
             strap.setInv(180);
             strap.setMinInv(30);
             strap.setMaxInv(300);
-            strap.setPrice(10.00);
+            strap.setPrice(5.00);
             strap.setPartId(467);
             inhousePartRepository.save(strap);
         }
@@ -89,23 +89,23 @@ public class BootStrapData implements CommandLineRunner {
 
             // Creating and saving the default watch types
             // manual
-            Product manual = new Product("Manual", 49.99, 15);
+            Product manual = new Product("Manual", 79.99, 15);
             productRepository.save(manual);
 
             // automatic
-            Product automatic = new Product("Automatic", 59.99, 12);
+            Product automatic = new Product("Automatic", 89.99, 12);
             productRepository.save(automatic);
 
             // quartz
-            Product quartz = new Product("Quartz", 34.99, 27);
+            Product quartz = new Product("Quartz", 69.99, 27);
             productRepository.save(quartz);
 
             // digital
-            Product digital = new Product("Digital", 24.99, 34);
+            Product digital = new Product("Digital", 59.99, 34);
             productRepository.save(digital);
 
             // radio
-            Product radio = new Product("Radio-Controlled", 64.99, 8);
+            Product radio = new Product("Radio-Controlled", 99.99, 8);
             productRepository.save(radio);
         }
 
